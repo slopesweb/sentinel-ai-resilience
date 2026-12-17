@@ -4,3 +4,5 @@ private/
 *.local.json
 *.pem
 *.key
+*.sqlite3*
+dashboard.html

@@ -4,6 +4,19 @@
 
 Sentinel helps teams rehearse that decision. Review eight controls per agent, identify missing evidence and run a [manual recovery drill](DRILL.md). Sentinel runs offline with Python 3.10+ and its standard library. No account, API key or installation required.
 
+## S002 · Monitor changes offline
+
+Run a local exercise with two synthetic snapshots. Use a new directory for each run.
+
+```sh
+python3 monitor.py init ../sentinel-demo
+python3 monitor.py once ../sentinel-demo examples/inventory.json
+python3 monitor.py once ../sentinel-demo examples/drift.json
+python3 monitor.py verify ../sentinel-demo
+```
+
+Open `../sentinel-demo/dashboard.html` to inspect the critical event. The third command intentionally exits 1. See the [monitor guide](MONITOR.md) for continuous polling, local alerts, history verification and privacy limits.
+
 ## S001 · Agent and permission inventory
 
 Compare the access an agent has with the access a human approved. Use the optional previous snapshot to catch permission changes even when someone also updated the approved list.
