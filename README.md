@@ -2,7 +2,11 @@
 
 **Can your team stop an AI agent and keep working if the provider goes offline?**
 
-Sentinel helps teams rehearse that decision. Review eight controls per agent, identify missing evidence and run a [manual recovery drill](DRILL.md). Sentinel runs offline with Python 3.10+ and its standard library. No account, API key or installation required.
+Sentinel helps teams rehearse that decision. Review eight controls per agent, identify missing evidence and run a [manual recovery drill](DRILL.md). The core tools run offline with Python 3.10+ and its standard library. The optional Linux exercise uses OpenSSH and libseccomp.
+
+## Test a signed stop in a Linux lab
+
+[Run the containment exercise](CONTAINMENT.md) with a disposable signing key. A restricted process asks a broker to write fictional orders. Verify one committed insert, two refused writes after stop and one manual order after the worker exits. Inspect the offline decision report. The stop is scripted and limited to this broker. No live agent is connected.
 
 ## Rehearse a stop, restore and manual fallback
 
@@ -77,7 +81,7 @@ For a controls-only review, copy the baseline outside this repository. Use a UTF
 
 1. Publish additional drills for malicious instructions and provider outages.
 2. Expand permission review with synthetic cross-agent scenarios.
-3. Evaluate independent operator authentication before considering live integrations.
+3. Test queued and in-flight writes, independent shutdown and recovery after broker failure.
 
 See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Licensed under [MIT](LICENSE).
 

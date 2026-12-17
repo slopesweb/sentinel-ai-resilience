@@ -6,3 +6,5 @@ private/
 *.key
 *.sqlite3*
 dashboard.html
+drill-key*
+request.sig
