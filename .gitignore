@@ -1,0 +1,6 @@
+__pycache__/
+.env*
+private/
+*.local.json
+*.pem
+*.key

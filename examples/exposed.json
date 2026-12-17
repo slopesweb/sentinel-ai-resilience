@@ -1,0 +1,13 @@
+[
+  {
+    "id": "demo",
+    "bounded_identity": true,
+    "human_gate": false,
+    "isolated_secrets": true,
+    "independent_logs": true,
+    "independent_stop": null,
+    "protected_backup": false,
+    "restore_tested": true,
+    "manual_fallback": true
+  }
+]

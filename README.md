@@ -1,0 +1,53 @@
+# Sentinel AI Resilience
+
+**Can your team stop an AI agent and keep working if the provider goes offline?**
+
+Sentinel helps teams rehearse that decision. Review eight controls per agent, identify missing evidence and run a [manual recovery drill](DRILL.md). The first version runs offline with Python 3.10+ and its standard library. No account, API key or installation required.
+
+## Try it in one minute
+
+From the project directory, run each command separately.
+
+```sh
+python3 sentinel.py examples/exposed.json
+python3 sentinel.py examples/baseline.json
+python3 -m unittest -v
+```
+
+The exposed example intentionally exits with 1. The demo agent lacks a human approval gate and protected backups. Its independent stop procedure is unverified. The baseline declares all controls present.
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | All listed controls declared present |
+| 1 | At least one missing or unknown control |
+| 2 | Invalid input or invocation |
+
+## Run a private review
+
+Copy the baseline outside this repository. Use a UTF-8 JSON array up to 1 MiB with one object per agent. Give each a unique anonymous id of 1–32 lowercase ASCII letters, digits, underscores or hyphens. Keep every field. Use true for evidence you checked, false for a missing control and null for uncertainty. Keep evidence and reports private.
+
+| Control | Evidence to check |
+| --- | --- |
+| bounded_identity | Task scope and credential expiry |
+| human_gate | An independent reviewer can block a sensitive write |
+| isolated_secrets | Long-lived secrets are inaccessible to the agent |
+| independent_logs | Agent cannot rewrite audit records |
+| independent_stop | A human can suspend work during a provider outage |
+| protected_backup | Agent cannot alter recovery copies |
+| restore_tested | Isolated restore passed an integrity check |
+| manual_fallback | A critical task completed without AI |
+
+**Limits.** Sentinel checks declarations. It cannot discover omitted agents, inspect permissions, prevent actions, revoke sessions or certify safety. Anyone controlling the inventory can falsify results. Review evidence independently. Use trusted local files only.
+
+## Development priorities
+
+1. Publish additional drills for malicious instructions and provider outages.
+2. Compare two offline inventories and flag newly missing controls.
+3. Prototype human approval in a synthetic sandbox and test failure paths before considering live integrations.
+
+See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Licensed under [MIT](LICENSE).
+
+### Reading
+
+- [OWASP — Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+- [CISA and MS-ISAC — Ransomware Guide](https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C_.pdf)
