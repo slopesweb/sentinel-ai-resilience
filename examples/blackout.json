@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "agents": [
+    {"id": "support", "parent": null, "stopped": true},
+    {"id": "sales", "parent": null, "stopped": true},
+    {"id": "followup", "parent": "sales", "stopped": true}
+  ],
+  "credentials": [
+    {"id": "mail", "agent": "support", "valid": false},
+    {"id": "calendar", "agent": "followup", "valid": true}
+  ],
+  "jobs": [
+    {"id": "reminder", "agent": "followup", "pending": true},
+    {"id": "summary", "agent": "support", "pending": false}
+  ],
+  "processes": [
+    {"id": "inbox", "manual": true},
+    {"id": "quotes", "manual": false},
+    {"id": "dispatch", "manual": null}
+  ],
+  "dependencies": [
+    {"id": "mail-assistant", "substitute": true},
+    {"id": "pricing-model", "substitute": false}
+  ]
+}

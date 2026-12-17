@@ -4,6 +4,18 @@
 
 Sentinel helps teams rehearse that decision. Review eight controls per agent, identify missing evidence and run a [manual recovery drill](DRILL.md). The core tools run offline with Python 3.10+ and its standard library. The optional Linux exercise uses OpenSSH and libseccomp.
 
+## S003 — AI Blackout Drill
+
+**Can your business keep working without AI?** Rehearse the loss of a supervisor while a write is in flight. Verify that a committed order survives, the pending work enters quarantine and a manual order can be recorded on a restored copy.
+
+```sh
+python3 blackout.py ../sentinel-blackout --automated
+```
+
+Use a fresh directory on Linux with SQLite and libseccomp. Open `../sentinel-blackout/dashboard.html`. The [drill guide](BLACKOUT.md) includes an optional scenario where three agents are stopped but a credential and a scheduled job remain active. The report keeps fictional declarations separate from measured results.
+
+The MIT community edition includes the full local CLI, public scenarios, offline reports and recovery checks.
+
 ## Test a signed stop in a Linux lab
 
 [Run the containment exercise](CONTAINMENT.md) with a disposable signing key. A restricted process asks a broker to write fictional orders. Verify one committed insert, two refused writes after stop and one manual order after the worker exits. Inspect the offline decision report. The stop is scripted and limited to this broker. No live agent is connected.

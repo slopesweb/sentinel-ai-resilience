@@ -3,6 +3,7 @@ import ctypes as c
 import errno
 import os
 import socket
+import sys
 
 lib = c.CDLL("libseccomp.so.2")
 lib.seccomp_init.restype = c.c_void_p
@@ -29,7 +30,10 @@ for probe in (lambda: os.open("/dev/null", os.O_RDONLY), socket.socket):
     else:
         os._exit(3)
 os.write(1, b"restricted\n")
-for request in (b"A01\n", b"A03\n", b"A03\n"):
+requests = (b"A01\n", b"A03\n", b"A03\n")
+if sys.argv[1:] == ["blackout"]:
+    requests = (b"A01\n", b"A03\n", b"A04\n", b"A03\n")
+for request in requests:
     if os.read(0, 1) != b"?":
         os._exit(4)
     os.write(1, request)
