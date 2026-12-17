@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "agents": [
+    {
+      "id": "builder",
+      "owner": "team-a",
+      "controls": {
+        "bounded_identity": true,
+        "human_gate": null,
+        "isolated_secrets": true,
+        "independent_logs": true,
+        "independent_stop": true,
+        "protected_backup": true,
+        "restore_tested": true,
+        "manual_fallback": true
+      },
+      "approved": [
+        "dev:repo:demo:write"
+      ],
+      "granted": [
+        "dev:repo:demo:write",
+        "prod:backup:archive:delete"
+      ]
+    },
+    {
+      "id": "reviewer",
+      "owner": "team-a",
+      "controls": {
+        "bounded_identity": true,
+        "human_gate": true,
+        "isolated_secrets": true,
+        "independent_logs": true,
+        "independent_stop": true,
+        "protected_backup": true,
+        "restore_tested": true,
+        "manual_fallback": true
+      },
+      "approved": [
+        "test:service:demo:read"
+      ],
+      "granted": [
+        "test:service:demo:read"
+      ]
+    }
+  ]
+}

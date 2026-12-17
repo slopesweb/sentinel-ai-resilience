@@ -2,9 +2,22 @@
 
 **Can your team stop an AI agent and keep working if the provider goes offline?**
 
-Sentinel helps teams rehearse that decision. Review eight controls per agent, identify missing evidence and run a [manual recovery drill](DRILL.md). The first version runs offline with Python 3.10+ and its standard library. No account, API key or installation required.
+Sentinel helps teams rehearse that decision. Review eight controls per agent, identify missing evidence and run a [manual recovery drill](DRILL.md). Sentinel runs offline with Python 3.10+ and its standard library. No account, API key or installation required.
 
-## Try it in one minute
+## S001 · Agent and permission inventory
+
+Compare the access an agent has with the access a human approved. Use the optional previous snapshot to catch permission changes even when someone also updated the approved list.
+
+```sh
+python3 sentinel.py examples/inventory.json
+python3 sentinel.py examples/drift.json --previous examples/inventory.json
+```
+
+The first command exits with 0. The second exits with 1. A builder acquired production backup deletion access and its human approval control became unknown. The report lists two changes, one control gap and three policy findings for the same grant.
+
+Read the [inventory guide](INVENTORY.md) before creating private snapshots.
+
+## Legacy control checklist and tests
 
 From the project directory, run each command separately.
 
@@ -18,13 +31,13 @@ The exposed example intentionally exits with 1. The demo agent lacks a human app
 
 | Exit | Meaning |
 | --- | --- |
-| 0 | All listed controls declared present |
-| 1 | At least one missing or unknown control |
+| 0 | No gaps, findings or requested comparison changes |
+| 1 | Review gaps, findings or changes, including improvements |
 | 2 | Invalid input or invocation |
 
 ## Run a private review
 
-Copy the baseline outside this repository. Use a UTF-8 JSON array up to 1 MiB with one object per agent. Give each a unique anonymous id of 1–32 lowercase ASCII letters, digits, underscores or hyphens. Keep every field. Use true for evidence you checked, false for a missing control and null for uncertainty. Keep evidence and reports private.
+For a controls-only review, copy the baseline outside this repository. Use a UTF-8 JSON array up to 1 MiB with one object per agent. Give each a unique anonymous id of 1–32 lowercase ASCII letters, digits, underscores or hyphens. Keep every field. Use true for evidence you checked, false for a missing control and null for uncertainty. Keep evidence and reports private.
 
 | Control | Evidence to check |
 | --- | --- |
@@ -42,7 +55,7 @@ Copy the baseline outside this repository. Use a UTF-8 JSON array up to 1 MiB wi
 ## Development priorities
 
 1. Publish additional drills for malicious instructions and provider outages.
-2. Compare two offline inventories and flag newly missing controls.
+2. Expand permission review with synthetic cross-agent scenarios.
 3. Prototype human approval in a synthetic sandbox and test failure paths before considering live integrations.
 
 See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Licensed under [MIT](LICENSE).
