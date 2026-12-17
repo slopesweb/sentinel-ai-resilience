@@ -4,6 +4,14 @@
 
 Sentinel helps teams rehearse that decision. Review eight controls per agent, identify missing evidence and run a [manual recovery drill](DRILL.md). Sentinel runs offline with Python 3.10+ and its standard library. No account, API key or installation required.
 
+## Rehearse a stop, restore and manual fallback
+
+Run `python3 guard.py examples/inventory.json` in a terminal. Enter `resume`, then `request builder dev:repo:demo:write`. Enter `stop` before approval to invalidate the pending request. This simulation never executes the requested action.
+
+- [Operator exercises](OPERATIONS.md) cover decisions, emergency stops and verified recovery of local monitor history.
+- [Manual continuity drill](DRILL.md) works on paper with an optional offline grader.
+- [Public scenario lab](CONTRIBUTING.md) accepts reproducible cases through GitHub pull requests.
+
 ## S002 · Monitor changes offline
 
 Run a local exercise with two synthetic snapshots. Use a new directory for each run.
@@ -69,7 +77,7 @@ For a controls-only review, copy the baseline outside this repository. Use a UTF
 
 1. Publish additional drills for malicious instructions and provider outages.
 2. Expand permission review with synthetic cross-agent scenarios.
-3. Prototype human approval in a synthetic sandbox and test failure paths before considering live integrations.
+3. Evaluate independent operator authentication before considering live integrations.
 
 See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Licensed under [MIT](LICENSE).
 

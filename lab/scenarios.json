@@ -1,0 +1,22 @@
+[
+  {
+    "id": "queued-write-after-stop",
+    "steps": ["resume", "request builder dev:repo:demo:write", "stop", "resume", "approve $ticket"],
+    "expected": ["ready", "pending", "stopped", "ready", "deny"]
+  },
+  {
+    "id": "unexpected-resource",
+    "steps": ["resume", "request builder prod:backup:archive:delete"],
+    "expected": ["ready", "deny"]
+  },
+  {
+    "id": "approval-replay",
+    "steps": ["resume", "request builder dev:repo:demo:write", "approve $ticket", "approve $ticket"],
+    "expected": ["ready", "pending", "allow", "deny"]
+  },
+  {
+    "id": "provider-outage",
+    "steps": ["resume", "request reviewer test:service:demo:read", "stop", "request reviewer test:service:demo:read"],
+    "expected": ["ready", "allow", "stopped", "deny"]
+  }
+]
