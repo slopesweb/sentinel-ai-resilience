@@ -101,3 +101,7 @@ See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Licensed under 
 
 - [OWASP — Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
 - [CISA and MS-ISAC — Ransomware Guide](https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C_.pdf)
+
+## EXTUTIL
+
+[extutil.com](https://extutil.com/) · [slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [WhatsApp +55 77 99944-8117](https://wa.me/5577999448117)
